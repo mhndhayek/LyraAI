@@ -167,6 +167,7 @@
   },
   "desktopName": "Lyra.desktop",
   "overrides": {
-    "gh-pages": "^6.3.0"
+    "gh-pages": "^6.3.0",
+    "tar": "^8.2.3"
   }
 }
