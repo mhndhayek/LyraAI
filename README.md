@@ -35,7 +35,7 @@
 | **Human in the loop** | Risky actions ask first by default and are denied if nobody answers |
 | **Recovery** | Read-only kernel, git checkpoints and automatic rollback when the agent edits the app |
 | **Integrations** | OpenAI-compatible LLM APIs, MCP over Streamable HTTP with Bearer tokens, SwarmUI and ComfyUI |
-| **Supply chain** | The bundled engine and model downloads are pinned and checked by SHA-256; CI fails on high-severity advisories |
+| **Supply chain** | In-app engine and model downloads are pinned and checked by SHA-256; CI fails on high-severity advisories |
 | **Testing** | 400+ tests on Linux, macOS and Windows, app smoke tests, and a self-test that breaks the app on purpose |
 | **Releases** | CI builds installers for all three platforms and starts each packaged app before publishing |
 
@@ -45,7 +45,7 @@
 
 ## How it is built
 
-I build Lyra with AI coding agents and keep them on a short leash. `main` is protected, every change is a pull request, a second agent reviews it, CI has to pass, and I merge. The loop is documented in [docs/agent-review.md](docs/agent-review.md), and the quality gate in [docs/QA.md](docs/QA.md).
+I build Lyra with AI coding agents and keep them on a short leash. `main` is protected, every change is a pull request, agent-written ones get a review from a second agent, CI has to pass, and I merge. The loop is documented in [docs/agent-review.md](docs/agent-review.md), and the quality gate in [docs/QA.md](docs/QA.md).
 
 ## What she can do
 
