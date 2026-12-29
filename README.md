@@ -1,32 +1,51 @@
 <p align="center">
-  <img src="docs/media/lyra-bust.png" width="220" alt="Lyra, the 3D character, looking at you">
+  <img src="docs/media/lyra-bust.png" width="180" alt="Lyra, the 3D character, looking at you">
 </p>
 
 <h1 align="center">Lyra AI Agent</h1>
 
 <p align="center">
-  <b>An AI agent that lives on your computer.</b><br>
-  Local models, real tools, a memory, a face, a voice, and the ability to grow itself.
+  <b>A desktop AI agent that runs on your own LLM.</b><br>
+  Real tools behind an approval gate, long-term memory, MCP, voice and a 3D character.
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: PolyForm Noncommercial" src="https://img.shields.io/badge/license-free%20for%20personal%20use-8a63d2"></a>
   <a href="https://github.com/mhndhayek/LyraAI/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mhndhayek/LyraAI/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Runs locally" src="https://img.shields.io/badge/runs-100%25%20on%20your%20machine-4fc8b4">
+  <a href="https://github.com/mhndhayek/LyraAI/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/mhndhayek/LyraAI"></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey">
-  <img alt="Electron" src="https://img.shields.io/badge/built%20with-Electron%2044-2b2e3b">
-  <a href="https://github.com/sponsors/mhndhayek"><img alt="Sponsor" src="https://img.shields.io/badge/%E2%99%A5-support%20Lyra-ff69b4"></a>
+  <img alt="Electron" src="https://img.shields.io/badge/built%20with-Electron%2045-2b2e3b">
+  <a href="LICENSE"><img alt="License: PolyForm Noncommercial" src="https://img.shields.io/badge/license-free%20for%20personal%20use-8a63d2"></a>
 </p>
-
----
-
-Lyra is a desktop app. She talks to whatever model runtime you already run (LM Studio, llama.cpp, Ollama, or any OpenAI-compatible server), keeps her memory in a database on your disk, and does things: reads and writes files, runs commands, drives a browser you can watch, generates images, speaks, listens, and reaches your phone over your own private network. Nothing leaves your machine unless you point her at a server somewhere else.
-
-She is also built to change herself. Ask for an orange theme, a new tool, or a panel that shows your calendar, and she edits the app she is running in, with checkpoints and rollback in case it goes wrong.
 
 <p align="center">
-  <img src="docs/media/screenshot-chat.png" width="880" alt="Lyra chatting, with the live character panel on the right">
+  <img src="docs/media/screenshot-chat.png" width="880" alt="Lyra answering in the chat, with the 3D character speaking in the live panel">
 </p>
+
+## At a glance
+
+- **What it is:** an Electron app for macOS, Windows and Linux that talks to LM Studio, llama.cpp, Ollama or any OpenAI-compatible server.
+- **Try it:** [download the latest release](https://github.com/mhndhayek/LyraAI/releases/latest). On Apple Silicon, **Help me choose** can download llama.cpp and a model for you. See [the note on unsigned builds](#building-an-installer).
+- **Built with:** JavaScript, Electron, SQLite and MCP, with a Python sidecar for voice (KittenTTS and Whisper).
+
+## Engineering highlights
+
+| Area | What is in this repo |
+| --- | --- |
+| **Agent loop** | Streaming replies, tool calls, context compression, and steering while a task runs |
+| **Human in the loop** | Risky actions ask first by default and are denied if nobody answers |
+| **Recovery** | Read-only kernel, git checkpoints and automatic rollback when the agent edits the app |
+| **Integrations** | OpenAI-compatible LLM APIs, MCP over Streamable HTTP with Bearer tokens, SwarmUI and ComfyUI |
+| **Supply chain** | The bundled engine and model downloads are pinned and checked by SHA-256; CI fails on high-severity advisories |
+| **Testing** | 400+ tests on Linux, macOS and Windows, app smoke tests, and a self-test that breaks the app on purpose |
+| **Releases** | CI builds installers for all three platforms and starts each packaged app before publishing |
+
+<p align="center">
+  <img src="docs/media/screenshot-approval.png" width="720" alt="An approval card asking before Lyra runs a shell command">
+</p>
+
+## How it is built
+
+I build Lyra with AI coding agents and keep them on a short leash. `main` is protected, every change is a pull request, a second agent reviews it, CI has to pass, and I merge. The loop is documented in [docs/agent-review.md](docs/agent-review.md), and the quality gate in [docs/QA.md](docs/QA.md).
 
 ## What she can do
 
@@ -47,29 +66,13 @@ She is also built to change herself. Ask for an orange theme, a new tool, or a p
 | 🧩 **Themes** | Not just colors: a theme can change fonts and shapes. The Pixel theme turns the whole app into pixel art. |
 | 🪵 **Honest logs** | Every failure is logged. Lyra can read her own log, so you can ask her why something broke. |
 
-## Meet Lyra
+### The character
 
 <p align="center">
-  <img src="docs/media/lyra-bust.png" width="300" alt="Lyra: pink hair fading to blue, gold eyes, star ribbon bows">
+  <img src="docs/media/lyra-vrm.png" width="280" alt="Lyra's 3D model: pink hair fading to blue, gold eyes, star ribbon bows">
 </p>
 
-Lyra is a 3D character: she breathes, blinks, glances around, tilts her head while thinking, and her mouth follows her voice. More characters are coming; until then she is the only face, and every install — new or upgraded — shows her in 3D.
-
-### Lyra in 3D
-
-<p align="center">
-  <img src="docs/media/lyra-vrm.png" width="300" alt="Lyra's 3D model: pink hair fading to blue, gold eyes, star ribbon bows">
-</p>
-
-Lyra is a 3D character: [`lyra.vrm`](renderer/character/vrm/), a VRM avatar with pink-to-blue hair, gold eyes, a full rig, hair physics and lip-sync expressions. She is the live character on the welcome page, the live panel and the phone. *Appearance › Live character* also takes any other `.vrm` file (VRoid Studio exports, VRoid Hub, BOOTH; check the model's licence). She is a recolour of the VRoid Project's AvatarSample_B, whose licence allows modification and redistribution, so she ships with the app and anyone may use her. Details, credit and the scripts that made her are in [renderer/character/vrm/README.md](renderer/character/vrm/README.md).
-
-The 3D face is lit with a 3-point setup (key, fill, rim) instead of a single flat light, and her skin sits ~10 % darker at a warm tan with a subtle baked cheek blush that deepens as she gets happy — the difference, side by side:
-
-<p align="center">
-  <img src="docs/media/lyra-08-demo.png" width="720" alt="Before and after: the flat single-light face on the left, the 3-point lit face with warm shade and a speaking blush on the right">
-</p>
-
-The earlier pixel-art characters (the original cat girl, the succubus and the six packs before them) were retired in the 3D-first release: a profile that used one of them moves to the 3D Lyra on its own when it updates. The drawing pipeline that made them is kept for reference in [`scripts/make_character.py`](scripts/make_character.py), and the full recipe, prompts included, is in [docs/AVATARS.md](docs/AVATARS.md).
+[`lyra.vrm`](renderer/character/vrm/) is a VRM avatar with a full rig, hair physics and lip-sync. She is a recolour of the VRoid Project's AvatarSample_B, whose licence allows modification and redistribution. Details, credit and the scripts that made her are in [renderer/character/vrm/README.md](renderer/character/vrm/README.md). *Appearance › Live character* also takes any other `.vrm` file (check the model's licence).
 
 ## Quick start
 
@@ -117,8 +120,6 @@ The builds are not signed with an Apple or Microsoft certificate yet. Those cost
 - **Windows**: SmartScreen shows "More info → Run anyway" on the first launch of the installer.
 
 ## Talk to her from your phone *(beta)*
-
-<img src="docs/media/lyra-bust.png" width="120" align="right" alt="Lyra">
 
 Lyra can serve the same chats to your phone without any cloud in between.
 
@@ -175,6 +176,4 @@ Copyright © 2026 mhndhayek.
 
 ## Contributing
 
-Run `npm run qa` before opening a pull request: it runs the same gate CI does — lint, the test suite, the kernel self-test and a smoke test of the real app. See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/QA.md](docs/QA.md).
-
-Installers for macOS, Windows and Linux are built by CI on every pull request. Bumping the version in `package.json` on `main` publishes them as a release — see [docs/QA.md](docs/QA.md).
+Run `npm run qa` before opening a pull request: it runs the same gate CI does. See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/QA.md](docs/QA.md).
